@@ -1,0 +1,148 @@
+Part A: One-Dimensional Arrays
+1. Write a Java program to store 10 integers in a 1D array and display them.
+ANS:-public class ArrayDisplay {
+    public static void main(String[] args) {
+        int[] arr = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100};
+        System.out.println("Array Elements:");
+        for (int i = 0; i < arr.length; i++) {
+            System.out.println(arr[i]);
+        }
+    }
+}
+
+2. Write a Java program to find the largest and smallest elements in a 1D array.
+ANS:-public class LargestSmallest {
+    public static void main(String[] args) {
+        int[] arr = {25, 47, 3, 19, 56, 12};
+        int largest = arr[0];
+        int smallest = arr[0];
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] > largest) {
+                largest = arr[i];
+            }
+            if (arr[i] < smallest) {
+                smallest = arr[i];
+            }
+        }
+
+        System.out.println("Largest Element: " + largest);
+        System.out.println("Smallest Element: " + smallest);
+    }
+}
+
+3. Write a Java program to calculate the sum and average of elements in a 1D array.
+ANS:-public class SumAverage {
+    public static void main(String[] args) {
+        int[] arr = {5, 10, 15, 20, 25};
+        int sum = 0;
+        for (int value : arr) {
+            sum += value;
+        }
+        double average = (double) sum / arr.length;
+        System.out.println("Sum of elements: " + sum);
+        System.out.println("Average of elements: " + average);
+    }
+}
+
+Part B: Two-Dimensional Arrays
+1. Write a Java program to create a 3x3 matrix and display it.
+ANS:-public class MatrixDisplay {
+    public static void main(String[] args) {
+        int[][] matrix = {
+                {1, 2, 3},
+                {4, 5, 6},
+                {7, 8, 9}
+        };
+        System.out.println("3x3 Matrix:");
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                System.out.print(matrix[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+2. Write a Java program to find the sum of all elements in a 2D array.
+ANS:-public class Sum2D {
+    public static void main(String[] args) {
+        int[][] arr = {
+                {2, 4, 6},
+                {1, 3, 5},
+                {7, 8, 9}
+        };
+
+        int sum = 0;
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = 0; j < arr[i].length; j++) {
+                sum += arr[i][j];
+            }
+        }
+
+        System.out.println("Sum of all elements: " + sum);
+    }
+}
+
+3. Write a Java program to perform matrix addition of two 3x3 matrices.
+ANS:-public class MatrixAddition {
+    public static void main(String[] args) {
+        int[][] A = {
+                {1, 2, 3},
+                {4, 5, 6},
+                {7, 8, 9}
+        };
+        int[][] B = {
+                {9, 8, 7},
+                {6, 5, 4},
+                {3, 2, 1}
+        };
+        int[][] C = new int[3][3];
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                C[i][j] = A[i][j] + B[i][j];
+            }
+        }
+        System.out.println("Matrix Addition Result:");
+        for (int[] row : C) {
+            for (int value : row) {
+                System.out.print(value + " ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+4. Write a Java program to perform matrix multiplication of two matrices.
+ANS:-public class MatrixMultiplication {
+    public static void main(String[] args) {
+        int[][] A = {
+                {1, 2, 3},
+                {4, 5, 6}
+        };
+        int[][] B = {
+                {7, 8},
+                {9, 10},
+                {11, 12}
+        };
+        int rowsA = A.length;
+        int colsA = A[0].length;
+        int colsB = B[0].length;
+        int[][] C = new int[rowsA][colsB];
+        for (int i = 0; i < rowsA; i++) {
+            for (int j = 0; j < colsB; j++) {
+                for (int k = 0; k < colsA; k++) {
+                    C[i][j] += A[i][k] * B[k][j];
+                }
+            }
+        }
+
+        System.out.println("Matrix Multiplication Result:");
+        for (int[] row : C) {
+            for (int value : row) {
+                System.out.print(value + " ");
+            }
+            System.out.println();
+        }
+    }
+}
+
